@@ -72,8 +72,10 @@
         <h1 class="product-title">Déboucheur à tambour Tuboclair™</h1>
         <p class="product-sub">Câble acier 7,6 m · Utilisation manuelle · Sans produits chimiques</p>
 
-        <a href="avis.html" class="rating-link" aria-label="Lire les avis clients">
-          <span class="stars" aria-hidden="true">★★★★★</span> Lire les avis clients
+        <a href="avis.html" class="review-recap" id="review-recap" hidden>
+          <span class="recap-stars stars" aria-hidden="true">★★★★★</span>
+          <span class="recap-text"></span>
+          <span class="recap-link">Lire les avis</span>
         </a>
 
         <p class="product-lead">
@@ -287,6 +289,8 @@
     <a href="panier.html" class="btn btn-cta">Voir le panier</a>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="reviews.js"></script>
   <script src="main.js"></script>
   <script src="menu.js"></script>
 </body>

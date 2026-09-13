@@ -386,3 +386,12 @@ body.menu-open{overflow:hidden}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .12s}
 .wa-float:hover{transform:scale(1.06)}
 @media(max-width:819px){ .wa-float{bottom:82px} }
+
+/* ---- Récap avis (fiche produit) + succès formulaire ---- */
+.review-recap{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.92rem;font-weight:600;color:var(--ink-soft);text-decoration:none;flex-wrap:wrap}
+.review-recap .recap-stars{color:var(--orange);letter-spacing:1px}
+.review-recap .recap-text{color:var(--ink)}
+.review-recap .recap-link{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.review-recap:hover .recap-link{color:var(--orange)}
+.form-success{color:var(--ok);font-weight:700;margin-top:4px}
+.review-card .review-photo{margin-top:12px;border-radius:10px;max-width:240px;width:100%;height:auto;border:1px solid var(--line)}
