@@ -381,3 +381,8 @@ body.menu-open{overflow:hidden}
 /* ---- Résultat du suivi de colis (widget intégré) ---- */
 .track-result{max-width:760px;margin:26px auto 0;min-height:0}
 .track-result:not(:empty){border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+
+/* ---- Bulle WhatsApp flottante ---- */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .12s}
+.wa-float:hover{transform:scale(1.06)}
+@media(max-width:819px){ .wa-float{bottom:82px} }
