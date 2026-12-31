@@ -49,7 +49,7 @@
   // ⚠️ Mets ton numéro au format international SANS le "+" ni espaces.
   //    Ex. France : 33612345678  (33 + le numéro sans le 0 initial)
   var WHATSAPP_NUMBER = '33660814523';
-  var MESSAGE = "Bonjour, j'ai une question sur le déboucheur Tuboclair";
+  var MESSAGE = "Bonjour, j'ai une question sur le déboucheur";
   if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.indexOf('X') !== -1) return; // caché tant que non renseigné
   var a = document.createElement('a');
   a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(MESSAGE);
