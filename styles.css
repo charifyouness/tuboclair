@@ -429,3 +429,9 @@ body.menu-open{overflow:hidden}
 .service-contacts a:hover{border-color:var(--orange)}
 .service-contacts small{display:block;font-size:.8rem;font-weight:500;color:#b5b5b0}
 @media (min-width:760px){.service-contacts{grid-template-columns:repeat(3,1fr)}}
+
+/* notice européenne sur la garantie légale : image officielle, ne pas modifier */
+.legal-notice{margin:12px 0;font-size:.92rem;color:#5b5b58}
+.legal-notice summary{cursor:pointer;padding:6px 0;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-notice img{display:block;width:100%;max-width:560px;height:auto;margin:8px 0;border:1px solid var(--line)}
+.legal-notice p a{color:var(--ink);overflow-wrap:anywhere}
