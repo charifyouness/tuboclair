@@ -435,3 +435,5 @@ body.menu-open{overflow:hidden}
 .legal-notice summary{cursor:pointer;padding:6px 0;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .legal-notice img{display:block;width:100%;max-width:560px;height:auto;margin:8px 0;border:1px solid var(--line)}
 .legal-notice p a{color:var(--ink);overflow-wrap:anywhere}
+.help-hours{display:block;font-size:.86rem}
+.service-hours{margin-top:12px;font-size:.92rem;color:#b5b5b0}
