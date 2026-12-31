@@ -416,3 +416,16 @@ body.menu-open{overflow:hidden}
 .spec-table th{width:34%;font-weight:700}
 .gallery-main img{aspect-ratio:1/1;height:auto}
 .benefit-figure img{aspect-ratio:auto;height:auto}
+
+/* ---- Service client et offre de lancement ---- */
+.launch-offer{margin:-10px 0 18px;font-size:.95rem;color:var(--ink)}
+.launch-offer b{color:var(--orange)}
+.help-line{margin-top:10px;font-size:.92rem;color:#5b5b58}
+.help-links{display:inline-flex;flex-wrap:wrap;gap:4px 14px}
+.help-links a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.help-links a:hover{color:var(--orange)}
+.service-contacts{display:grid;gap:10px}
+.service-contacts a{display:block;padding:12px 16px;border:1px solid #3d3d3b;border-radius:12px;color:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.service-contacts a:hover{border-color:var(--orange)}
+.service-contacts small{display:block;font-size:.8rem;font-weight:500;color:#b5b5b0}
+@media (min-width:760px){.service-contacts{grid-template-columns:repeat(3,1fr)}}

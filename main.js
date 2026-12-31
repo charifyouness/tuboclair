@@ -22,7 +22,7 @@ const qtyMinus = document.getElementById('qty-minus');
 const qtyPlus = document.getElementById('qty-plus');
 const priceEl = document.querySelector('.price');
 const stickyPriceEl = document.querySelector('.sticky-price');
-const UNIT_PRICE = 49.90;
+const UNIT_PRICE = window.TUBO_PRIX;
 function getQty() { return Math.min(Math.max(parseInt(qtyInput.value, 10) || 1, 1), 5); }
 function money(v) { return v.toFixed(2).replace('.', ',') + '\u00a0€'; }
 function renderPrice() {

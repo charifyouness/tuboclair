@@ -94,10 +94,11 @@
     <p class="copyright">© <span id="year"></span> Tuboclair™. Tous droits réservés.</p>
   </footer>
 
+  <script src="prix.js"></script>
   <script src="menu.js"></script>
   <script>
     (function () {
-      var PRICE = 49.90;
+      var PRICE = window.TUBO_PRIX;
       var qtyEl = document.getElementById('qty');
       var totalEl = document.getElementById('cart-total-val');
       var lineEl = document.getElementById('cart-line-val');

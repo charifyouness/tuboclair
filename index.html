@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://tuboclair.com/" />
   <link rel="canonical" href="https://tuboclair.com/" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Product","name":"Déboucheur à tambour 7,6 m","description":"Déboucheur manuel à tambour, câble acier de 7,6 m, avec une paire de gants.","image":["https://tuboclair.com/img/partage.jpg"],"brand":{"@type":"Brand","name":"VEVOR"},"offers":{"@type":"Offer","url":"https://tuboclair.com/","priceCurrency":"EUR","price":"49.90","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}}
+  {"@context":"https://schema.org","@type":"Product","name":"Déboucheur à tambour 7,6 m","description":"Déboucheur manuel à tambour, câble acier de 7,6 m, avec une paire de gants.","image":["https://tuboclair.com/img/partage.jpg"],"brand":{"@type":"Brand","name":"VEVOR"},"offers":{"@type":"Offer","url":"https://tuboclair.com/","priceCurrency":"EUR","price":"49.90","priceValidUntil":"2027-02-28","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"}}
   </script>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -98,6 +98,7 @@
           <span class="price">49,90&nbsp;€</span>
           <span class="ship-free">Livraison offerte</span>
         </div>
+        <p class="launch-offer" data-lancement><b>Prix de lancement</b> · Offre limitée jusqu'au 28 février 2027 inclus</p>
 
         <div class="purchase">
           <div class="qty" aria-label="Quantité">
@@ -108,6 +109,7 @@
           <button id="buy-btn" class="btn btn-cta btn-buy">Commander maintenant</button>
         </div>
         <p class="buy-promise">Livraison offerte en 5 à 10 jours · Retour gratuit pendant 30 jours</p>
+        <p class="help-line">Une question avant de commander&nbsp;? <span class="help-links"><a href="tel:+33660814523">06&nbsp;60&nbsp;81&nbsp;45&nbsp;23</a><a href="https://wa.me/33660814523" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:contact@tuboclair.com">E-mail</a></span></p>
         <p id="buy-error" class="buy-error" hidden>Un souci est survenu. Réessayez dans un instant.</p>
 
         <ul class="reassure">
@@ -188,7 +190,7 @@
             <tr><th></th><th class="col-us">Ce déboucheur</th><th>Plombier</th><th>Produits chimiques</th></tr>
           </thead>
           <tbody>
-            <tr><td>Coût</td><td class="col-us">49,90&nbsp;€ une fois</td><td>À chaque passage</td><td>À chaque flacon</td></tr>
+            <tr><td>Coût</td><td class="col-us"><span data-prix>49,90&nbsp;€</span> une fois</td><td>À chaque passage</td><td>À chaque flacon</td></tr>
             <tr><td>Agit au-delà du siphon</td><td class="col-us yes">Oui, jusqu'à 7,6&nbsp;m</td><td class="yes">Oui</td><td>Variable</td></tr>
             <tr><td>Sans produit corrosif</td><td class="col-us yes">Oui</td><td class="yes">En général</td><td class="no">Souvent non</td></tr>
             <tr><td>Réutilisable</td><td class="col-us yes">Oui</td><td class="no">—</td><td class="no">Non</td></tr>
@@ -201,11 +203,11 @@
     <!-- ===== SERVICE CLIENT (mise en avant) ===== -->
     <section class="section service" id="service">
       <div class="service-inner">
-        <div class="service-icon" aria-hidden="true">✉️</div>
+        <div class="service-icon" aria-hidden="true">💬</div>
         <div class="service-copy">
           <h2>Un vrai service client, qui répond vraiment</h2>
           <p>
-            Une question avant d'acheter&nbsp;? Un doute après réception&nbsp;? Vous écrivez, une
+            Une question avant d'acheter&nbsp;? Un doute après réception&nbsp;? Appelez ou écrivez, une
             <strong>vraie personne</strong> vous répond — en français, rapidement. Pas de robot,
             pas d'adresse qui n'existe pas.
           </p>
@@ -214,7 +216,11 @@
             <li><strong>Suivi proactif</strong> — vous recevez votre numéro de suivi dès l'expédition</li>
             <li><strong>Un humain, en français</strong> — un accompagnement du début à la fin</li>
           </ul>
-          <a class="service-mail" href="mailto:contact@tuboclair.com">contact@tuboclair.com</a>
+          <div class="service-contacts">
+            <a href="tel:+33660814523"><small>Téléphone</small>06&nbsp;60&nbsp;81&nbsp;45&nbsp;23</a>
+            <a href="https://wa.me/33660814523" target="_blank" rel="noopener"><small>WhatsApp</small>Écrire un message</a>
+            <a href="mailto:contact@tuboclair.com"><small>E-mail</small>contact@tuboclair.com</a>
+          </div>
         </div>
       </div>
     </section>
@@ -301,6 +307,7 @@
     <a href="checkout.html?qty=1" id="sticky-buy" class="btn btn-cta">Commander</a>
   </div>
 
+  <script src="prix.js"></script>
   <script src="reviews.js"></script>
   <script src="main.js"></script>
   <script src="menu.js"></script>

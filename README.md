@@ -24,7 +24,7 @@ Boutique légère et rapide pour **tester un produit en pub** : front statique +
 1. Crée un compte sur [stripe.com](https://stripe.com) et va dans le **Dashboard**.
 2. Récupère ta **clé secrète** (commence par `sk_test_...` en mode test, `sk_live_...` en réel) dans *Développeurs → Clés API*.
 3. Dans le Dashboard, active **Apple Pay / Google Pay** (*Réglages → Modes de paiement*) et l'**e-mail de reçu** automatique.
-4. Le prix se règle dans `netlify/functions/create-checkout.js` → `unit_amount: 5490` (= 54,90 €, en centimes).
+4. Le prix se règle dans `netlify/functions/create-checkout.js` (`prixCentimes`, prix payé) et `prix.js` (prix affiché). Il passe seul de 49,90 € à 69,90 € le 1er mars 2027.
 
 > Tu peux tester avec la carte **4242 4242 4242 4242**, date future, CVC au hasard.
 
@@ -58,7 +58,7 @@ netlify dev        # sert le site + la fonction sur localhost
 - **E-mail de contact** : remplace `contact@VOTRE-DOMAINE.fr` partout (index.html, merci.html, legal.html).
 - **Visuels** : les 5 images sont déjà dans `img/` (optimisées). Pour en changer, remplace les fichiers `produit-1.jpg` … `produit-5.jpg` en gardant les mêmes noms.
 - **Avis** : remplace les cartes `.placeholder-review` par de **vrais avis de tes clients** (voir avertissement légal ci-dessous). Mets à jour la note moyenne une fois qu'ils sont réels.
-- **Prix** : `unit_amount` dans la fonction (`5490` = 54,90 €) + le prix affiché dans `index.html`.
+- **Prix** : `prixCentimes` dans la fonction + `prix.js`.
 - **Domaine** : connecte ton nom de domaine dans Netlify.
 
 ### À prévoir plus tard (phase 2, après validation du produit)

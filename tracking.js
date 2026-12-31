@@ -65,11 +65,11 @@ var TUBO_SUIVI = {
   var choix = lire();
   if (choix === 'oui') charger(); else if (choix === null) bandeau();
 
-  var p = location.pathname.replace(/\.html$/, '');
-  var prod = { content_type: 'product', content_ids: ['tuboclair-76'], value: 49.9, currency: 'EUR' };
-  if (p === '/' || p === '/index') suivre({ meta: 'ViewContent', data: prod, google: 'view_item', gdata: { value: 49.9, currency: 'EUR' } });
+  var p = location.pathname.replace(/\.html$/, ''), PU = window.TUBO_PRIX || 49.9;
+  var prod = { content_type: 'product', content_ids: ['tuboclair-76'], value: PU, currency: 'EUR' };
+  if (p === '/' || p === '/index') suivre({ meta: 'ViewContent', data: prod, google: 'view_item', gdata: { value: PU, currency: 'EUR' } });
   if (p === '/checkout') {
-    var q = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('qty'), 10) || 1, 1), 5), v = Math.round(4990 * q) / 100;
+    var q = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('qty'), 10) || 1, 1), 5), v = Math.round(PU * 100 * q) / 100;
     suivre({ meta: 'InitiateCheckout', data: Object.assign({}, prod, { value: v, num_items: q }), google: 'begin_checkout', gdata: { value: v, currency: 'EUR' } });
   }
 })();

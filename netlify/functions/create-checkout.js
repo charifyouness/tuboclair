@@ -12,6 +12,12 @@ function numeroCommande() {
   return 'TC-' + Array.from({ length: 7 }, () => c[randomInt(c.length)]).join('');
 }
 
+// Offre de lancement : 49,90 € jusqu'au 28 février 2027 inclus (heure de Paris), puis 69,90 €.
+// Mêmes valeurs à garder dans prix.js, qui gère l'affichage.
+function prixCentimes() {
+  return Date.now() < Date.parse('2027-03-01T00:00:00+01:00') ? 4990 : 6990;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -48,7 +54,7 @@ exports.handler = async (event) => {
               name: 'Déboucheur à tambour 7,6 m',
               description: 'Déboucheur à tambour + câble acier 7,6 m + gaine de protection + gants',
             },
-            unit_amount: 4990, // 49,90 €
+            unit_amount: prixCentimes(),
           },
           quantity,
         },

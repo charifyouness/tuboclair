@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://js.stripe.com/v3/"></script>
+  <script src="prix.js"></script>
 </head>
 <body>
   <!-- Header minimal (checkout = zéro distraction) -->
@@ -52,7 +53,7 @@
 
     var params = new URLSearchParams(location.search);
     var qty = Math.min(Math.max(parseInt(params.get('qty'), 10) || 1, 1), 5);
-    var PRICE = 49.90;
+    var PRICE = window.TUBO_PRIX;
     document.getElementById('sum-qty').textContent = qty;
     document.getElementById('sum-total').textContent = (PRICE * qty).toFixed(2).replace('.', ',') + ' €';
 
