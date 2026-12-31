@@ -410,3 +410,8 @@ body.menu-open{overflow:hidden}
 .cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cookie-actions .btn{padding:12px}
 .field input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.gallery-main img,.gallery-thumbs img,.benefit-figure img{object-fit:contain;background:var(--bg-soft)}
+.spec-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.spec-table th,.spec-table td{padding:12px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.spec-table th{width:34%;font-weight:700}
+.gallery-main img,.benefit-figure img{aspect-ratio:auto;height:auto}

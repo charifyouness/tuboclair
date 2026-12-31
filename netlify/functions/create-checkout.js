@@ -46,7 +46,7 @@ exports.handler = async (event) => {
             currency: 'eur',
             product_data: {
               name: 'Déboucheur à tambour Tuboclair™',
-              description: 'Déboucheur à tambour + câble acier 7,6 m + gants + guide d\'utilisation',
+              description: 'Déboucheur à tambour + câble acier 7,6 m + gaine de protection + gants',
             },
             unit_amount: 4990, // 49,90 €
           },
