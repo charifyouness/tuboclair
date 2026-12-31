@@ -17,6 +17,13 @@
     .next h2{text-align:left;font-size:1.15rem;margin-bottom:10px}
     .next ol{margin-left:20px;color:var(--muted)}
     .next li{margin:6px 0}
+    .filtre{border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:28px 0;text-align:left}
+    .filtre h2{text-align:left;font-size:1.25rem;margin-bottom:8px}
+    .filtre p{margin:8px 0;max-width:none;font-size:1rem}
+    .filtre .prix{font-weight:800;font-size:1.3rem;color:var(--ink)}
+    .filtre-choix{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+    .filtre-choix .btn{flex:1 1 220px}
+    .filtre-choix .btn-non{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
   </style>
 </head>
 <body>
@@ -63,6 +70,23 @@
         <li>Vous pourrez suivre votre colis à tout moment sur notre page <a href="suivre-commande.html" class="inline-link">Suivre mon colis</a>.</li>
       </ol>
     </div>
+
+    <!-- Offre facultative, affichée seulement si order-status la renvoie -->
+    <section class="filtre" id="filtre" aria-labelledby="filtre-titre" hidden>
+      <h2 id="filtre-titre">Envie d'éviter le prochain bouchon&nbsp;?</h2>
+      <div id="filtre-offre">
+        <p>Votre commande est terminée. Si vous le souhaitez, ajoutez un <strong>filtre en acier inoxydable</strong>&nbsp;: posé sur la bonde, il retient les cheveux et les résidus.</p>
+        <p id="filtre-detail"></p>
+        <p><span class="prix" id="filtre-prix"></span> TTC, livraison offerte à la même adresse, dans un colis séparé. Vous disposez aussi de 14 jours pour vous rétracter et de 30 jours pour être remboursé.</p>
+        <div class="filtre-choix">
+          <button type="button" class="btn btn-cta" id="filtre-oui"></button>
+          <button type="button" class="btn btn-non" id="filtre-non">Non merci</button>
+        </div>
+        <p class="form-note">Rien n'est débité sans votre validation à l'étape suivante.</p>
+      </div>
+      <p id="filtre-message" role="status" hidden></p>
+      <div id="filtre-paiement"></div>
+    </section>
 
     <p>Une question&nbsp;? Écrivez-nous à <a href="mailto:contact@tuboclair.com" class="inline-link">contact@tuboclair.com</a> — on répond vite.</p>
     <p><a href="/" class="btn btn-cta">Retour à la boutique</a></p>
