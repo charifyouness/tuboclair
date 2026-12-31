@@ -10,6 +10,7 @@ document.querySelectorAll('.thumb').forEach((thumb) => {
     const src = thumb.getAttribute('data-src');
     if (!src || !mainImg) return;
     mainImg.src = src;
+    mainImg.alt = thumb.getAttribute('data-alt') || '';
     document.querySelectorAll('.thumb').forEach((t) => t.classList.remove('is-active'));
     thumb.classList.add('is-active');
   });
@@ -27,6 +28,8 @@ function money(v) { return v.toFixed(2).replace('.', ',') + '\u00a0€'; }
 function renderPrice() {
   var total = money(UNIT_PRICE * getQty());
   if (priceEl) priceEl.textContent = total;
+  var stickyBuy = document.getElementById('sticky-buy');
+  if (stickyBuy) stickyBuy.href = 'checkout.html?qty=' + getQty();
   if (stickyPriceEl) stickyPriceEl.textContent = total + ' · livraison offerte';
 }
 function setQty(v) { qtyInput.value = Math.min(Math.max(v, 1), 5); renderPrice(); }

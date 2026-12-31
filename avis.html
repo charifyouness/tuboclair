@@ -20,7 +20,6 @@
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a href="/" class="logo" aria-label="Tuboclair, accueil"><span class="logo-tubo">Tubo</span><span class="logo-clair">clair</span><span class="logo-star" aria-hidden="true">✦</span></a>
     <div class="header-icons">
-      <a href="compte.html" class="icon-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg></a>
       <a href="panier.html" class="icon-link" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h14l-1.4 9.2a2 2 0 0 1-2 1.7H9.4a2 2 0 0 1-2-1.7L6 7z"/><path d="M6 7 5.2 4H2.5"/><circle cx="9.5" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></a>
     </div>
   </header>
@@ -33,7 +32,6 @@
     <a href="avis.html">Avis clients</a>
     <a href="suivre-commande.html">Suivre mon colis</a>
     <a href="/#service">Service client</a>
-    <a href="compte.html">Mon compte</a>
     <a href="panier.html">Panier</a>
     <a href="/#offre" class="menu-cta">Commander</a>
     <div class="menu-legal">
@@ -47,69 +45,19 @@
     <section class="section reviews-page">
       <h1 class="page-title">Avis clients</h1>
 
-      <!-- ===== AVIS PUBLIÉS (dynamiques, depuis Supabase) ===== -->
+      <!-- Avis lus dans avis.json : uniquement de vrais avis. -->
       <div class="reviews-summary">
-        <span class="stars big" id="reviews-summary-stars" aria-hidden="true">★★★★★</span>
-        <span class="reviews-note" id="reviews-summary-text">Chargement des avis…</span>
+        <span class="stars big" id="reviews-summary-stars" aria-hidden="true" hidden></span>
+        <span class="reviews-note" id="reviews-summary-text">Aucun avis pour le moment.</span>
       </div>
-
       <div class="reviews-list" id="reviews-list"></div>
+      <p class="form-note reviews-rule">Chaque avis est comparé à une commande ou à un envoi avant d'être publié, qu'il soit positif ou négatif. Les avis sont classés du plus récent au plus ancien. Un avis donné par une personne qui a reçu le produit gratuitement porte la mention «&nbsp;Produit offert&nbsp;».</p>
     </section>
 
-    <!-- ===== LAISSER UN AVIS ===== -->
     <section class="section narrow leave-review">
-      <h2>Laisser un avis</h2>
-      <p class="page-lead">Vous avez reçu votre déboucheur&nbsp;? Partagez votre expérience — avec une photo si vous le souhaitez. Pas besoin de créer un compte&nbsp;: votre <strong>numéro de commande</strong> suffit. Votre avis apparaît <strong>immédiatement</strong>.</p>
-
-      <form id="review-form" class="review-form" novalidate>
-        <p class="hp"><label>Ne pas remplir : <input name="bot-field" /></label></p>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Prénom *</span>
-            <input type="text" name="prenom" required />
-          </label>
-          <label class="field">
-            <span>Ville</span>
-            <input type="text" name="ville" />
-          </label>
-        </div>
-
-        <label class="field">
-          <span>Numéro de commande * <small>(reçu dans votre e-mail de confirmation)</small></span>
-          <input type="text" name="numero_commande" required placeholder="Ex : #1042" />
-        </label>
-
-        <fieldset class="field rating-field">
-          <span class="rating-legend">Votre note *</span>
-          <div class="star-input">
-            <input type="radio" id="s5" name="note" value="5" /><label for="s5" aria-label="5 étoiles">★</label>
-            <input type="radio" id="s4" name="note" value="4" /><label for="s4" aria-label="4 étoiles">★</label>
-            <input type="radio" id="s3" name="note" value="3" /><label for="s3" aria-label="3 étoiles">★</label>
-            <input type="radio" id="s2" name="note" value="2" /><label for="s2" aria-label="2 étoiles">★</label>
-            <input type="radio" id="s1" name="note" value="1" /><label for="s1" aria-label="1 étoile">★</label>
-          </div>
-        </fieldset>
-
-        <label class="field">
-          <span>Votre avis *</span>
-          <textarea name="avis" rows="5" required placeholder="Racontez votre expérience : le problème que vous aviez, le résultat…"></textarea>
-        </label>
-
-        <div class="field">
-          <span>Ajouter une photo <small>(facultatif)</small></span>
-          <label class="file-field">
-            <input type="file" name="photo" id="photo-input" accept="image/*" />
-            <span class="file-btn">Choisir une photo</span>
-            <span class="file-name" id="photo-name">Aucun fichier choisi</span>
-          </label>
-        </div>
-
-        <button type="submit" class="btn btn-cta">Publier mon avis</button>
-        <p id="review-success" class="form-success" hidden>✅ Merci ! Votre avis est publié.</p>
-        <p id="review-error" class="buy-error" hidden>Un souci est survenu. Vérifiez les champs (prénom, n° de commande, note, avis) et réessayez.</p>
-        <p class="form-note">En publiant votre avis, vous acceptez qu'il apparaisse sur cette page. Voir notre <a href="legal.html#confidentialite" class="inline-link">politique de confidentialité</a>.</p>
-      </form>
+      <h2>Donner votre avis</h2>
+      <p class="page-lead">Vous avez reçu votre déboucheur&nbsp;? Envoyez-nous votre avis par e-mail avec votre numéro de commande, et une photo si vous le souhaitez.</p>
+      <p class="reviews-cta"><a class="btn btn-cta" href="mailto:contact@tuboclair.com?subject=Mon%20avis%20sur%20Tuboclair&amp;body=Num%C3%A9ro%20de%20commande%20%3A%20%0APr%C3%A9nom%20et%20ville%20%3A%20%0ANote%20sur%205%20%3A%20%0AMon%20avis%20%3A%20%0A%0AJ%27accepte%20que%20mon%20pr%C3%A9nom%2C%20ma%20ville%2C%20mon%20avis%20et%20mes%20photos%20soient%20publi%C3%A9s%20sur%20tuboclair.com.">Envoyer mon avis</a></p>
     </section>
   </main>
 
@@ -125,7 +73,8 @@
         <a href="legal.html#mentions">Mentions légales</a>
         <a href="legal.html#cgv">CGV</a>
         <a href="legal.html#confidentialite">Confidentialité</a>
-        <a href="legal.html#retractation">Rétractation</a>
+        <a href="retractation.html">Renoncer au contrat ici (rétractation)</a>
+        <a href="legal.html#cookies">Cookies</a>
         <a href="mailto:contact@tuboclair.com">Contact</a>
       </nav>
     </div>
@@ -133,8 +82,8 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="reviews.js"></script>
   <script src="menu.js"></script>
+  <script src="tracking.js"></script>
 </body>
 </html>

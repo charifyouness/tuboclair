@@ -28,7 +28,6 @@
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a href="/" class="logo" aria-label="Tuboclair, accueil"><span class="logo-tubo">Tubo</span><span class="logo-clair">clair</span><span class="logo-star" aria-hidden="true">✦</span></a>
     <div class="header-icons">
-      <a href="compte.html" class="icon-link" aria-label="Mon compte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg></a>
       <a href="panier.html" class="icon-link" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h14l-1.4 9.2a2 2 0 0 1-2 1.7H9.4a2 2 0 0 1-2-1.7L6 7z"/><path d="M6 7 5.2 4H2.5"/><circle cx="9.5" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></a>
     </div>
   </header>
@@ -41,7 +40,6 @@
     <a href="avis.html">Avis clients</a>
     <a href="suivre-commande.html">Suivre mon colis</a>
     <a href="/#service">Service client</a>
-    <a href="compte.html">Mon compte</a>
     <a href="panier.html">Panier</a>
     <a href="/#offre" class="menu-cta">Commander</a>
     <div class="menu-legal">
@@ -52,11 +50,12 @@
   </nav>
 
   <main class="thanks">
-    <div class="check-badge" aria-hidden="true">✔</div>
-    <h1 class="page-title">Merci, votre commande est confirmée&nbsp;!</h1>
-    <p>Un e-mail de confirmation vient de vous être envoyé par notre système de paiement sécurisé.</p>
+    <div class="check-badge" id="merci-badge" aria-hidden="true" hidden>✔</div>
+    <h1 class="page-title" id="merci-titre">Vérification de votre commande…</h1>
+    <p id="merci-texte">Un instant, nous vérifions votre paiement.</p>
+    <p id="merci-ref" hidden>Votre numéro de commande&nbsp;: <strong id="merci-num"></strong><br />Notez-le&nbsp;: il vous sera utile pour toute question.</p>
 
-    <div class="next">
+    <div class="next" id="merci-suite" hidden>
       <h2>La suite&nbsp;:</h2>
       <ol>
         <li>Votre kit est préparé et expédié <strong>de France sous 24&nbsp;h</strong>.</li>
@@ -69,5 +68,7 @@
     <p><a href="/" class="btn btn-cta">Retour à la boutique</a></p>
   </main>
   <script src="menu.js"></script>
+  <script src="tracking.js"></script>
+  <script src="merci.js"></script>
 </body>
 </html>

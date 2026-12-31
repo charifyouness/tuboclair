@@ -3,7 +3,14 @@
 // Variable d'environnement requise : STRIPE_SECRET_KEY (sk_test_… puis sk_live_…)
 
 const Stripe = require('stripe');
+const { randomInt } = require('crypto');
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+// Numéro de commande lisible, sans caractères ambigus (0/O, 1/I).
+function numeroCommande() {
+  const c = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return 'TC-' + Array.from({ length: 7 }, () => c[randomInt(c.length)]).join('');
+}
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -19,9 +26,20 @@ exports.handler = async (event) => {
       event.headers.origin ||
       (event.headers.host ? `https://${event.headers.host}` : '');
 
+    const commande = numeroCommande();
+
     const session = await stripe.checkout.sessions.create({
       ui_mode: 'embedded', // <-- checkout intégré, reste sur ton domaine
       mode: 'payment',
+      client_reference_id: commande,
+      metadata: { commande },
+      payment_intent_data: {
+        description: `Tuboclair, commande ${commande}`, // visible sur le reçu Stripe
+        metadata: { commande },
+      },
+      custom_text: {
+        submit: { message: 'En payant, vous acceptez nos [conditions générales de vente](https://tuboclair.com/legal#cgv).' },
+      },
       line_items: [
         {
           price_data: {
@@ -50,6 +68,6 @@ exports.handler = async (event) => {
     };
   } catch (err) {
     console.error('Stripe error:', err);
-    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+    return { statusCode: 500, body: JSON.stringify({ error: 'paiement indisponible' }) };
   }
 };

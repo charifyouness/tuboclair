@@ -25,7 +25,7 @@
       <a href="/" class="checkout-back">← Retour à la boutique</a>
       <h1 class="checkout-h">Votre commande</h1>
       <div class="checkout-item">
-        <img src="img/produit-1.jpg" alt="Déboucheur à tambour Tuboclair" />
+        <img src="img/produit-4.jpg" alt="Déboucheur à tambour Tuboclair" />
         <div>
           <div class="cart-name">Déboucheur à tambour Tuboclair™</div>
           <div class="cart-sub">Quantité : <span id="sum-qty">1</span> · livraison offerte</div>
@@ -37,6 +37,7 @@
         <li>↩️ Satisfait ou remboursé pendant 30 jours</li>
         <li>✉️ Service client réactif — <a href="mailto:contact@tuboclair.com" class="inline-link">contact@tuboclair.com</a></li>
       </ul>
+      <p class="form-note">En payant, vous acceptez nos <a href="legal.html#cgv" target="_blank" rel="noopener">conditions générales de vente</a>. Vous disposez d'un <a href="legal.html#retractation" target="_blank" rel="noopener">droit de rétractation</a> de 14 jours.</p>
     </aside>
 
     <!-- Formulaire de paiement intégré (Stripe) -->
@@ -46,9 +47,7 @@
   </main>
 
   <script>
-    // ⚠️ À REMPLACER par votre clé PUBLIABLE Stripe (commence par pk_).
-    //    pk_test_… pour tester, puis pk_live_… en production.
-    //    (La clé publiable est publique : elle peut rester dans le code.)
+    // Clé publiable Stripe : publique par nature.
     const STRIPE_PK = 'pk_live_2WVJY0icQqDWew7VWsrXeq2d';
 
     var params = new URLSearchParams(location.search);
@@ -68,6 +67,7 @@
           body: JSON.stringify({ quantity: qty })
         });
         var data = await res.json();
+        if (!res.ok || !data.clientSecret) throw new Error('paiement indisponible');
         return data.clientSecret;
       }
       stripe.initEmbeddedCheckout({ fetchClientSecret })
@@ -77,5 +77,6 @@
         });
     }
   </script>
+  <script src="tracking.js"></script>
 </body>
 </html>
