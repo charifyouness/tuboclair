@@ -2,8 +2,8 @@
 // Tant que ces identifiants sont vides, rien ne se charge et aucun bandeau ne s'affiche.
 var TUBO_SUIVI = {
   META_PIXEL_ID: '',        // ex. '123456789012345'
-  GOOGLE_ADS_ID: '',        // ex. 'AW-123456789'
-  GOOGLE_ADS_ACHAT: ''      // ex. 'AW-123456789/AbCdEfGh' (conversion « Achat »)
+  GOOGLE_ADS_ID: 'AW-18444682861',        // ex. 'AW-123456789'
+  GOOGLE_ADS_ACHAT: 'AW-18444682861/vzxtCN2eq9kdEO2MjttE'      // ex. 'AW-123456789/AbCdEfGh' (conversion « Achat »)
 };
 
 (function () {
@@ -49,7 +49,7 @@ var TUBO_SUIVI = {
     if (document.querySelector('.cookie-bar')) return;
     var b = document.createElement('div');
     b.className = 'cookie-bar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Choix des cookies');
-    b.innerHTML = '<p>Avec votre accord, nous utilisons des cookies Meta et Google pour mesurer nos publicités. Refuser ne change rien à votre commande. <a class="inline-link" href="legal.html#cookies">En savoir plus</a></p>'
+    b.innerHTML = '<p>Avec votre accord, nous utilisons des cookies ' + (C.META_PIXEL_ID && C.GOOGLE_ADS_ID ? 'Meta et Google' : C.META_PIXEL_ID ? 'Meta' : 'Google') + ' pour mesurer nos publicités. Refuser ne change rien à votre commande. <a class="inline-link" href="legal.html#cookies">En savoir plus</a></p>'
       + '<div class="cookie-actions"><button type="button" class="btn btn-ghost" data-c="non">Refuser</button><button type="button" class="btn btn-ghost" data-c="oui">Accepter</button></div>';
     b.addEventListener('click', function (e) {
       var c = e.target.getAttribute('data-c'); if (!c) return;
