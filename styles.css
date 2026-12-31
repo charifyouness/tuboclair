@@ -398,7 +398,7 @@ body.menu-open{overflow:hidden}
 
 /* ===== Préparation lancement ===== */
 [hidden]{display:none !important}  /* sinon display:flex réaffiche les blocs masqués (étoiles sans avis) */
-.gallery-thumbs{grid-template-columns:repeat(5,1fr)}
+.gallery-thumbs{grid-template-columns:repeat(6,1fr)}
 .buy-promise{margin-top:12px;font-size:.92rem;font-weight:600;color:var(--ok)}
 .reviews-rule{max-width:640px;margin:26px auto 0;text-align:center}
 .offered{display:inline-block;margin-bottom:8px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
@@ -414,4 +414,5 @@ body.menu-open{overflow:hidden}
 .spec-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .spec-table th,.spec-table td{padding:12px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .spec-table th{width:34%;font-weight:700}
-.gallery-main img,.benefit-figure img{aspect-ratio:auto;height:auto}
+.gallery-main img{aspect-ratio:1/1;height:auto}
+.benefit-figure img{aspect-ratio:auto;height:auto}
